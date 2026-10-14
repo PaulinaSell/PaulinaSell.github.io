@@ -22,9 +22,7 @@ website:
 
 format:
   html:
-    theme: 
-      light: [jolla, styles.scss]
-      dark: [jolla, styles-dark.scss]
+    theme: [jolla, styles.scss]
     page-layout: full
     include-in-header: umami.html
 highlight-style: github
