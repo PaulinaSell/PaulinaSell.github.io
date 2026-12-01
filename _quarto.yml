@@ -29,3 +29,9 @@ highlight-style: github
 
 execute:
   freeze: auto
+
+knitr:
+  opts_chunk:
+    dev: "svglite"
+    dev.args:
+      bg: "transparent"
