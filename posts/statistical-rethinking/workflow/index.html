@@ -288,22 +288,34 @@ window.Quarto = {
 </header>
 
 
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>About
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <p>This notebook contains some of the material covered during the two-day <em><a href="https://avehtari.github.io/Bayesian-Workflow/">Bayesian Workflow</a></em> workshop in late November 2026. It is intended for those who are relatively new to Bayesian statistics and workflow.</p>
 <p>The workshop was organized by Simon Steiger, Frida Smids, Paulina Sell and Younes Laalou.<br>
 Find more events and information <a href="https://learnbayes.se">on our website</a>.</p>
+</div>
+</div>
 <section id="simulation-and-priors" class="level1">
 <h1>Simulation and priors</h1>
 <p>The first exercise is to simulate a dataset that we can then use to build a statistical model.</p>
 <section id="simulating-data" class="level2">
 <h2 class="anchored" data-anchor-id="simulating-data">Simulating data</h2>
 <p>We’ll simulate data on air pollution (AP), chronic kidney disease (CKD), age, and systolic blood pressure (BP). The goal is not to make is super realistic, but if the variables and their relationships make a little bit of sense, it’s easier to think about.</p>
-<div id="fig-dag" class="quarto-float quarto-figure quarto-figure-left anchored" data-fig-align="left">
+<div id="fig-dag" class="quarto-float quarto-figure quarto-figure-left anchored" width="50%" data-fig-align="left">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../../images/dag.svg" class="img-fluid quarto-figure quarto-figure-left figure-img" style="width:50.0%">
+<img src="../../../images/dag.svg" id="fig-dag" class="img-fluid quarto-figure quarto-figure-left anchored figure-img" style="width:50.0%">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Relationships between AP, CKD, age and BP
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1
 </figcaption>
 </figure>
 </div>
@@ -323,7 +335,7 @@ Figure&nbsp;1: Relationships between AP, CKD, age and BP
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(AP)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-  1.085   3.017   3.865   4.049   4.935  10.973 </code></pre>
+ 0.9712  2.9847  3.8237  3.9517  4.7798 10.0526 </code></pre>
 </div>
 </div>
 </section>
@@ -335,7 +347,7 @@ Figure&nbsp;1: Relationships between AP, CKD, age and BP
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-  55.00   65.00   75.00   74.95   85.00   95.00 </code></pre>
+  55.00   65.00   75.00   74.74   84.00   95.00 </code></pre>
 </div>
 </div>
 </section>
@@ -363,7 +375,7 @@ Figure&nbsp;2
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>prob_CKD <span class="ot">&lt;-</span> <span class="fu">inv_logit</span>(<span class="sc">-</span><span class="fl">2.5</span> <span class="sc">+</span> ((age <span class="sc">-</span> <span class="fu">mean</span>(age)) <span class="sc">*</span> b_age_CKD))</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>prob_CKD[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9317826 0.2165985 0.9317826 0.6930463 0.4047770</code></pre>
+<pre><code>[1] 0.2846727205 0.0024203979 0.9357520067 0.0002970242 0.5692029619</code></pre>
 </div>
 </div>
 <p>Above, we center the age variable by subtracting the mean from everybody’s age, then we multiply by the effect (<code>b_age_CKD</code>) from above. <code>inv_logit</code> transforms everything to be between 0 and 1 (which we need here, because we want <em>probabilities</em>) and the -2.5 means “not likely” in log-odds space. So the “baseline risk” to have CKD is quite low. (Btw, we set -2.5 by just trying different values and looking at the results which feels weird but it’s okay!)</p>
@@ -374,7 +386,7 @@ Figure&nbsp;2
 <div class="cell-output cell-output-stdout">
 <pre><code>CKD
   1   2 
-707 293 </code></pre>
+710 290 </code></pre>
 </div>
 </div>
 <p>By <code>+ 1</code> we make the <code>[0, 1]</code> variable a <code>[1, 2]</code> variable, with <code>1</code> being no CKD and <code>2</code> being CKD. This is necessary if we don’t want to estimate an offset between the two, but the effects in both CKD groups. We’ll see this in the model code later.</p>
@@ -427,13 +439,13 @@ Figure&nbsp;2
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyplots)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>data<span class="sc">$</span>CKD <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(data<span class="sc">$</span>CKD)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidyplot</span>(<span class="at">x =</span> AP, <span class="at">y =</span> BP, <span class="at">color =</span> CKD) <span class="sc">|&gt;</span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_data_points</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">|&gt;</span></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># add_curve_fit(method = "lm") |&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidyplots_options</span>(<span class="at">paper =</span> <span class="st">"transparent"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>data<span class="sc">$</span>CKD <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(data<span class="sc">$</span>CKD)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidyplot</span>(<span class="at">x =</span> AP, <span class="at">y =</span> BP, <span class="at">color =</span> CKD) <span class="sc">|&gt;</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_data_points</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">|&gt;</span></span>
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_y_axis_title</span>(<span class="st">"systolic blood pressure"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_x_axis_title</span>(<span class="st">"air pollution"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_size</span>(<span class="at">width =</span> <span class="dv">90</span>, <span class="at">height =</span> <span class="dv">80</span>) <span class="sc">|&gt;</span></span>
@@ -442,7 +454,7 @@ Figure&nbsp;2
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/plot_AP_BP-1.png" class="img-fluid figure-img" width="864"></p>
+<p><img src="index_files/figure-html/plot_AP_BP-1.svg" class="img-fluid figure-img" width="864"></p>
 </figure>
 </div>
 </div>
@@ -456,16 +468,15 @@ Figure&nbsp;2
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidyplot</span>(<span class="at">x =</span> age, <span class="at">y =</span> BP, <span class="at">color =</span> CKD) <span class="sc">|&gt;</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_data_points</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">|&gt;</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># add_curve_fit(method = "lm") |&gt;</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_y_axis_title</span>(<span class="st">"systolic blood pressure"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_x_axis_title</span>(<span class="st">"age"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_size</span>(<span class="at">width =</span> <span class="dv">90</span>, <span class="at">height =</span> <span class="dv">80</span>) <span class="sc">|&gt;</span></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_font</span>(<span class="at">fontsize =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_y_axis_title</span>(<span class="st">"systolic blood pressure"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_x_axis_title</span>(<span class="st">"age"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_size</span>(<span class="at">width =</span> <span class="dv">90</span>, <span class="at">height =</span> <span class="dv">80</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adjust_font</span>(<span class="at">fontsize =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/plot_age_BP-1.png" class="img-fluid figure-img" width="864"></p>
+<p><img src="index_files/figure-html/plot_age_BP-1.svg" class="img-fluid figure-img" width="864"></p>
 </figure>
 </div>
 </div>
@@ -566,7 +577,7 @@ Table&nbsp;1: Model parameters and their priors
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/prior_pred_sim_AP_BP-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/prior_pred_sim_AP_BP-1.svg" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -594,7 +605,7 @@ Table&nbsp;1: Model parameters and their priors
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/prior_pred_sim_age_BP-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/prior_pred_sim_age_BP-1.svg" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -633,13 +644,13 @@ sigma_BP   = 5</code></pre>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">precis</span>(m_AP_BP, <span class="at">depth =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>                  mean         sd        5.5%      94.5%      rhat  ess_bulk
-a[1]       112.6729265 1.31932513 110.6350036 114.802872 1.0007436  736.0645
-a[2]       122.6710039 1.71221270 119.8367359 125.309449 1.0008127  731.1656
-b_AP_BP[1]   1.2035744 0.12566380   1.0068533   1.404190 0.9992676 1614.6699
-b_AP_BP[2]   2.1978136 0.19029907   1.8928577   2.500940 1.0025477 1580.9793
-b_age_BP     0.2406326 0.01753469   0.2124183   0.269052 1.0011543  786.6307
-sigma        4.8930485 0.11141453   4.7187024   5.074260 1.0008489 1809.6496</code></pre>
+<pre><code>                  mean        sd        5.5%       94.5%     rhat  ess_bulk
+a[1]       110.5060576 1.4227111 108.2022868 112.8306916 1.006234  834.1397
+a[2]       120.2155130 1.8654630 117.2441689 123.1299434 1.003132  831.5598
+b_AP_BP[1]   1.2257686 0.1344899   1.0147466   1.4398246 1.001031 1577.9900
+b_AP_BP[2]   2.0587947 0.2256201   1.6916354   2.4068156 1.003217 1366.5924
+b_age_BP     0.2693573 0.0184864   0.2397578   0.2991916 1.008464  839.4960
+sigma        5.0212984 0.1137154   4.8418314   5.2103952 1.000165 1619.6148</code></pre>
 </div>
 </div>
 <p>Isn’t that satisfying &lt;:</p>
@@ -660,7 +671,7 @@ All of our <span class="math inline">\(\hat{R}\)</span> values are below 1.01, w
 <h3 class="anchored" data-anchor-id="effective-sample-size-ess">Effective Sample Size (ESS)</h3>
 <!-- In the right column, we also find `ESS_bulk`.
 These values tell us something about how much we can trust our results (for the _bulk_ of our posterior distribution). \ -->
-<p>When the MCMC algorithm moves around the parameter space we want to learn about, each new step (or iteration) is dependent on the last one. This means that the samples we generate are somewhat correlated. The ESS value gives us an idea of how many <em>truly independent</em> samples would give us the same quality of information as the correlated samples. Let’s take one of our parameters, <code>b_age_BP</code> as an example. The ESS for the bulk of the posterior distribution is 787. This means that, in simple terms, our estimate is as good as 787 independent samples. This corresponds to 39% of our total samples, which is okay.</p>
+<p>When the MCMC algorithm moves around the parameter space we want to learn about, each new step (or iteration) is dependent on the last one. This means that the samples we generate are somewhat correlated. The ESS value gives us an idea of how many <em>truly independent</em> samples would give us the same quality of information as the correlated samples. Let’s take one of our parameters, <code>b_age_BP</code> as an example. The ESS for the bulk of the posterior distribution is 839. This means that, in simple terms, our estimate is as good as 839 independent samples. This corresponds to 42% of our total samples, which is okay.</p>
 </section>
 <section id="trace-plots" class="level3">
 <h3 class="anchored" data-anchor-id="trace-plots">Trace Plots</h3>
@@ -677,7 +688,7 @@ These values tell us something about how much we can trust our results (for the 
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/traceplot_1-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/traceplot_1-1.svg" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -700,7 +711,7 @@ These values tell us something about how much we can trust our results (for the 
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/traceplot_2-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/traceplot_2-1.svg" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -794,7 +805,7 @@ These values tell us something about how much we can trust our results (for the 
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/posterior_plot-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/posterior_plot-1.svg" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -945,7 +956,7 @@ These values tell us something about how much we can trust our results (for the 
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/plot_scenario_rowMeans-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/plot_scenario_rowMeans-1.svg" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -972,7 +983,7 @@ These values tell us something about how much we can trust our results (for the 
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/plot_scenario_colMeans-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/plot_scenario_colMeans-1.svg" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
